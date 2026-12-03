@@ -63,7 +63,14 @@ También controla la identidad documental y física:
 - IberOS-Write.
 - Workflows de tests y publicación.
 
-## Estado unificado del proyecto — 12 de noviembre de 2026
+## Actualización científica y web — 3 de diciembre de 2026
+
+- **Bastida I y Coimbra.** Bastida I aporta 19 partidas editoriales de una pieza (14 con `-ka`, 5 con `-ku`). En la permutación exacta por grupos, 4 de 750 asignaciones igualan o superan el resultado observado. Es una asociación interna con rangos de masa estimada. Coimbra aporta 12 partidas editoriales con `-ke` para el contraste de posición. [#198](https://github.com/estebanmolinaruiz-art/IberOS/issues/198) · [#199](https://github.com/estebanmolinaruiz-art/IberOS/issues/199).
+- **Tercera lámina.** El [protocolo v1.1](docs/SCI_SEM_05_TERCERA_LAMINA_20261203.md) fija la selección independiente, las predicciones, los controles BLIND/C474/C594 y las reglas de fallo y abstención. La lámina está por seleccionar y el contraste sigue pendiente. Cero traducciones nuevas confirmadas.
+- **Metrología.** En Villanueva de la Jara, ajustar una unidad o su doble con cuentas reescaladas produce las mismas masas. Para Bas-273-B, el modelo deja residuos relativos del 53,71 % con dos puntos y del 2,47 % con tres. El tercer punto queda pendiente de cotejo visual. [#196](https://github.com/estebanmolinaruiz-art/IberOS/issues/196) · [#197](https://github.com/estebanmolinaruiz-art/IberOS/issues/197).
+- **Versiones y publicación.** Software público `v1.0.1`, protocolo de tercera lámina `v1.1` e [inventario arqueológico de La Picola `v1.3`](https://iberos-ia.com/proyectos/la-picola/inventario/). El [estado científico](https://iberos-ia.com/evidencia/) y el [identificador del despliegue web](https://iberos-ia.com/deployment-version.json) se pueden consultar en la web oficial.
+
+## Sincronización de continuidad — 12 de noviembre de 2026
 
 La [sincronización transversal de hilos, Core, La Picola, web y difusión](docs/IBEROS_PROJECT_SYNC_2026-11-12.md) es la referencia de continuidad. **El Core científico continúa en «IberOS demostración científica» con SCI-PRED-01/02** (PR [#152](https://github.com/estebanmolinaruiz-art/IberOS/pull/152)); el objetivo son predicciones lingüísticas previas al gold y cotejadas externamente, no traducciones retrospectivas presentadas como validadas. La web se gestiona por separado en https://iberos-ia.com/.
 
@@ -101,9 +108,9 @@ Molina Ruiz, Esteban. *IberOS Case Studies I: cuatro fichas analíticas de valid
 
 ## Descubrir y compartir IberOS (acceso gratuito)
 
-- **Explorar la web:** https://estebanmolinaruiz-art.github.io/IberOS/
-- **Consultar el corpus:** https://estebanmolinaruiz-art.github.io/IberOS/corpus/
-- **Consultar fichas:** https://estebanmolinaruiz-art.github.io/IberOS/fichas/
+- **Explorar la web:** https://iberos-ia.com/
+- **Consultar el corpus:** https://iberos-ia.com/corpus/
+- **Consultar fichas:** https://iberos-ia.com/fichas/
 - **Instalar el paquete Python:** https://pypi.org/project/iberos/
 - **Dataset / perfil en Hugging Face:** https://huggingface.co/EstebanMR
 - **Research Software Directory:** https://research-software-directory.org/software/iberos
