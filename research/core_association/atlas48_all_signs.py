@@ -65,16 +65,22 @@ for r in refs:
  sk,e,j=geometry(r["mask"])
  r["sk"]=sk;r["ep"]=e;r["jun"]=j;r["dt"]=distance_transform_edt(~sk)
  r["dil"]=cv2.dilate(r["mask"],np.ones((3,3),np.uint8))
-def compare(a,ref):
+def features(a):
  sk,ep,jun=geometry(a)
+ return {"mask":a,"sk":sk,"ep":ep,"jun":jun,
+         "dt":distance_transform_edt(~sk),
+         "dil":cv2.dilate(a,np.ones((3,3),np.uint8)),
+         "count":max(1,np.count_nonzero(a))}
+def compare(f,ref):
+ sk=f["sk"]
  if not sk.any():return (0,0,0)
- d1=float(ref["dt"][sk].mean()) if sk.any() else 1e3
- d2=float(distance_transform_edt(~sk)[ref["sk"]].mean()) if ref["sk"].any() else 1e3
+ d1=float(ref["dt"][sk].mean())
+ d2=float(f["dt"][ref["sk"]].mean()) if ref["sk"].any() else 1e3
  stroke=float(np.exp(-12*(d1+d2)/(2*N)))
- overlap_a=np.count_nonzero(cv2.dilate(a,np.ones((3,3),np.uint8))&ref["mask"])/max(1,np.count_nonzero(ref["mask"]))
- overlap_b=np.count_nonzero(a&ref["dil"])/max(1,np.count_nonzero(a))
+ overlap_a=np.count_nonzero(f["dil"]&ref["mask"])/max(1,np.count_nonzero(ref["mask"]))
+ overlap_b=np.count_nonzero(f["mask"]&ref["dil"])/f["count"]
  cover=2*overlap_a*overlap_b/max(.000001,overlap_a+overlap_b)
- topology=float(np.exp(-.4*abs(ep-ref["ep"])-.5*abs(jun-ref["jun"])))
+ topology=float(np.exp(-.4*abs(f["ep"]-ref["ep"])-.5*abs(f["jun"]-ref["jun"])))
  score=.55*stroke+.30*cover+.15*topology
  return score,stroke,cover
 def candidates(gray):
@@ -92,13 +98,14 @@ for fig in [4,5]:
  gray=cv2.imread(str(path),0);assert gray is not None
  source_sha[f"moleta_fig{fig}"]=hashlib.sha256(path.read_bytes()).hexdigest()
  for comp,box,mask,area in candidates(gray):
-  sk,e,j=geometry(mask)
+  unmirrored=features(mask)
+  mirrored=features(np.fliplr(mask).copy())
+  e,j=unmirrored["ep"],unmirrored["jun"]
   predictions=[]
   for ref in refs:
-   v,st,cv=compare(mask,ref)
-   flip=np.fliplr(mask).copy()
+   v,st,cv=compare(unmirrored,ref)
    # mirrored alternative is reported but not silently considered true writing direction
-   mv,_,_=compare(flip,ref)
+   mv,_,_=compare(mirrored,ref)
    orientation="mirrored" if mv>v else "as_seen"
    predictions.append((max(v,mv),ref,orientation,st,cv))
   predictions.sort(key=lambda t:t[0],reverse=True)
