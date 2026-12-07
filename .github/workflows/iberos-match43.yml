@@ -1,0 +1,24 @@
+name: IberOS MATCH-43 glyph-by-glyph signary search
+on:
+  push:
+    branches: [research/core-association-bridge-20261114]
+    paths:
+      - 'research/core_association/match43_signary.py'
+      - '.github/workflows/iberos-match43.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet pymupdf pillow numpy opencv-python-headless
+      - run: python research/core_association/match43_signary.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iberos-match43-rankings-no-font-no-plates
+          path: research/core_association/match43_results/
+          retention-days: 30
