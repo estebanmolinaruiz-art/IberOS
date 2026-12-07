@@ -32,7 +32,10 @@ def render(cp):
  im=Image.new("L",(170,170),255)
  ImageDraw.Draw(im).text((22,8),chr(cp),font=font,fill=0)
  return norm(np.array(im)<160)
+_graph_cache={}
 def point_graph(mask):
+ key=mask.tobytes()
+ if key in _graph_cache:return _graph_cache[key]
  sk=skeletonize(mask.astype(bool)).astype(np.uint8)
  # 8-neighbour count; count endpoints and junctions in clusters
  sums=cv2.filter2D(sk,-1,np.ones((3,3),np.uint8),borderType=cv2.BORDER_CONSTANT)-sk
@@ -56,7 +59,9 @@ def point_graph(mask):
    eig=np.linalg.eigvalsh(np.cov(xy,rowvar=False)) if len(xy)>2 else np.array([0,1])
    if eig[-1]>0 and eig[0]/eig[-1]>.075:
     curvature.append((float(x),float(y)))
- return sk,ends,junctions,curvature
+ result=(sk,ends,junctions,curvature)
+ _graph_cache[key]=result
+ return result
 def metric(a,b):
  # Size-normalized, translation-normalized, reflection as an explicit variant.
  sk1,e1,j1,c1=point_graph(a);sk2,e2,j2,c2=point_graph(b)
