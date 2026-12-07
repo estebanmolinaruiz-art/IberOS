@@ -93,7 +93,7 @@ for r in refs:
   "mean_geometric_pct":round(score*100,2),"best_individual_pct":round(candidates[0]["score"]*100,2),
   "orientation":candidates[0]["orientation"],
   "segmentation_scores_pct":{k:round(v["score"]*100,2) for k,v in pervariant.items()},
-  "unstable_segmentation":max(x["score"] for x in pervariant.values())-min(x["score"] for x in pervariant.values())>.12})
+  "unstable_segmentation":bool(max(x["score"] for x in pervariant.values())-min(x["score"] for x in pervariant.values())>.12)})
 rows.sort(key=lambda x:x["mean_geometric_pct"],reverse=True)
 def panel(r,position):
  b=next(x["mask"] for x in refs if x["cp"]==r["cp"])
