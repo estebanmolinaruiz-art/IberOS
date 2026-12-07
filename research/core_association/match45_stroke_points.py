@@ -62,11 +62,16 @@ def point_graph(mask):
  result=(sk,ends,junctions,curvature)
  _graph_cache[key]=result
  return result
+_dt_cache={}
+def get_dt(mask):
+ key=mask.tobytes()
+ if key not in _dt_cache:_dt_cache[key]=distance_transform_edt(1-(mask>0).astype(np.uint8))
+ return _dt_cache[key]
 def metric(a,b):
  # Size-normalized, translation-normalized, reflection as an explicit variant.
  sk1,e1,j1,c1=point_graph(a);sk2,e2,j2,c2=point_graph(b)
  if not sk1.any() or not sk2.any():return 0,{}
- d2=distance_transform_edt(1-sk2);d1=distance_transform_edt(1-sk1)
+ d2=get_dt(sk2);d1=get_dt(sk1)
  dist=(float(d2[sk1>0].mean())+float(d1[sk2>0].mean()))/2/SIZE
  skeleton_score=float(np.exp(-14*dist))
  count=lambda x,y:float(np.exp(-.65*abs(len(x)-len(y))))
