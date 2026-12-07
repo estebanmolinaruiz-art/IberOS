@@ -12,10 +12,18 @@ S=P/"segment34_results";O=P/"match45_results";O.mkdir(exist_ok=True)
 if not all((S/f"moleta_fig{i}_candidate_zone.png").exists() for i in [4,5]):
  subprocess.run([sys.executable,str(P/"segment34_moleta_roi.py")],check=True)
 with Path("data/review/cathalaunia_signary_candidates_286_v1.csv").open(newline="",encoding="utf-8-sig") as f: catalog=list(csv.DictReader(f))
-fontdata=urllib.request.urlopen("https://cathalaunia.org/iber.ttf",timeout=30).read(2_000_000)
-if fontdata[:4] not in (b"\x00\x01\x00\x00",b"OTTO",b"true"):
- raise RuntimeError("Source signary font failed; synthetic substitute forbidden")
-font=ImageFont.truetype(io.BytesIO(fontdata),110)
+fontdata=None
+for attempt in range(3):
+ try:
+  request=urllib.request.Request("https://cathalaunia.org/iber.ttf",headers={"User-Agent":"IberOS academic image audit/1.0"})
+  fontdata=urllib.request.urlopen(request,timeout=12).read(2_000_000)
+  if fontdata[:4] in (b"\x00\x01\x00\x00",b"OTTO",b"true"):break
+  fontdata=None
+ except Exception as exc:
+  print("REFERENCE_RETRIEVAL_ATTEMPT_FAILED",attempt+1,repr(exc),flush=True)
+  fontdata=None
+font=ImageFont.truetype(io.BytesIO(fontdata),110) if fontdata is not None else None
+if font is None:print("SOURCE_SIGNARY_UNAVAILABLE: geometric point atlas only; no fabricated comparison",flush=True)
 SIZE=64
 def norm(im):
  ys,xs=np.where(im!=0)
@@ -81,12 +89,13 @@ def metric(a,b):
   "junctions":(len(j1),len(j2)),"chamfer_scaled":round(dist,5)}
 refs=[]
 for row in catalog:
+ if font is None:continue
  if row["class"] in ("OTHER_OR_SPECIAL","NEEDS_MANUAL_REVIEW"):continue
  try:cp=int(row["unicode_decimal"])
  except:continue
  image=render(cp)
  if image.sum()>8:refs.append((cp,row["source_variant_label"],image))
-assert len(refs)>100
+if font is not None:assert len(refs)>100
 def component_rois(gray):
  h,w=gray.shape
  _,bin=cv2.threshold(gray,0,255,cv2.THRESH_BINARY_INV|cv2.THRESH_OTSU)
@@ -121,7 +130,8 @@ for fig in (4,5):
    used.add(cp)
    distinct.append((value,cp,label,orientation,det))
    if len(distinct)==5:break
-  top=distinct[0][0];margin=top-distinct[1][0]
+  top=distinct[0][0] if distinct else 0.0
+  margin=(top-distinct[1][0]) if len(distinct)>1 else 0.0
   item={"id":f"MOL45-F{fig}-C{k:04d}","figure":fig,"component":k,"bbox":box,
    "skeleton_point_count":int(sk.sum()),"endpoints":len(ends),"junctions":len(junct),
    "turning_point_candidates":len(curv),"normalized_points":{"endpoints":ends,"junctions":junct,
@@ -151,7 +161,8 @@ for fig in (4,5):
  overlay.save(O/f"moleta_fig{fig}_skeleton_points_research_only.png")
 with (O/"point_rankings.json").open("w",encoding="utf8") as f:json.dump(rows,f,ensure_ascii=False,indent=2)
 report={"protocol":"MATCH-45","source":"Moleta original photographs and drawings via SEGMENT-34",
- "reference_font_sha256":hashlib.sha256(fontdata).hexdigest(),
+ "reference_font_sha256":hashlib.sha256(fontdata).hexdigest() if fontdata is not None else None,
+ "reference_status":"AVAILABLE" if fontdata is not None else "DOWNLOAD_FAILED_NO_RANKINGS",
  "reference_forms":len(refs),"total_image_components":len(rows),
  "method":"scale-normalized 64x64 skeletons, symmetric distance transform, endpoints and junction counts",
  "weights":{"skeleton_distance":.74,"endpoints":.15,"junctions":.11},
