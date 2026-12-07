@@ -1,0 +1,65 @@
+ID,form,proposed_gloss,grade,source_provenance,jury_provenance,inscriptions_external,iberos_family,iberos_objects_family,iberos_objects_epigraphic_ref,crosswalk_status,validation
+Iberian-31_one-1,ban,uno,A,I,I,,BAN,IBR-PLM-0003,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-32_two-1,bi,dos,B,III,III,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-32_two-2,bin,dos,B,III,III,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-33_three-1,iŕur,tres,B,III,,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-34_four-1,lauŕ,cuatro,B,III,III,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-35_five-1,borste,cinco,B,III,,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-35_five-2,bors,cinco,B,III,,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-36_six-1,śei,seis,B,III,,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-37_seven-1,sisbi,siete,B,III,III,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-38_eight-1,sorse,ocho,B,III,,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-39_ten-1,abaŕ,diez,A,I,I,B.40.04,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-39_ten-2,baŕ,diez,A,I,I,B.40.04,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-40_twenty-1,oŕkei,veinte,B,I,III,,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-40_twenty-2,ogei,veinte,B,I,III,PYO.01.23,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-1_silver-1,śalir,plata / valor monetario,A,I,II,17 plomos,SALIR,IBR-PLM-0002;IBR-PLM-0005;IBR-PLM-0009,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-2_half-1,erter,mitad,A,I,I,6 inscripciones y leyendas monetales,ERDER,IBR-MON-0001,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-2_half-2,erder,mitad,A,I,I,6 inscripciones y leyendas monetales,ERDER,IBR-MON-0001,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-3_unit-1,kitar,unidad de cuenta,B,I,II,"A.04.06a–b, V.17.02",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-3_unit-2,kidar,unidad de cuenta,B,I,II,"A.04.06a–b, V.17.02",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-4_entry-1,eka,"partida, asiento",C,II,II,V.07.01,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-5_all-1,bobaida,"total, suma",C,II,II,V.07.01,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-5_all-2,bobaidinba,"total, suma",C,II,II,V.07.01,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-6_value-1,bale,"valor, tasación",C,II,III,"V.13.01–03, SP.01.07",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-6_value-2,baleś,"valor, tasación",C,II,III,"V.13.01–03, SP.01.07",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-7_farm-1,baśir,"finca, fundo",B/C,II,II,10 inscripciones (7 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-7_farm-2,baseŕ,"finca, fundo",B/C,II,II,10 inscripciones (7 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-7_farm-3,basetiŕ,"finca, fundo",B/C,II,II,10 inscripciones (7 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-8_ditch-1,aŕeka,"acequia, reguero",B/C,II,III,"V.13.01, V.13.03, V.06.006",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-8_ditch-2,eŕeko,"acequia, reguero",B/C,II,III,"V.13.01, V.13.03, V.06.006",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-9_fold-1,koŕta,corral,B/C,II,III,V.13.03,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-10_calf-1,bekoŕ,"becerro, res joven",C,II,III,12 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-10_calf-2,bekon,"becerro, res joven",C,II,III,12 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-11_garden-1,oŕtin,huerto,B/C,II,III,13 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-11_garden-2,oŕtor,huerto,B/C,II,III,13 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-12_pasture-1,selki,"pasto acotado, majada",C,II,III,B.00.01,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-12_pasture-2,selgi,"pasto acotado, majada",C,II,III,B.00.01,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-13_forest-1,saltu,"monte, dehesa",C,II,III,V.17.02,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-13_forest-2,saldu,"monte, dehesa",C,II,III,V.17.02,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-14_holm-1,aŕta,"encina, encinar",C,II,III,"V.17.02, V.13.02",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-15_side-1,alate,"lado, costado",C,II,III,V.13.03 (cinco veces),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-16_tax-1,akari,"tributo, canon",C,II,II,"B.11.01, V.13.02",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-17_writing-1,kutu,"escrito, documento",A/C,I,II,18 inscripciones (9 plomos),KUTUR,IBR-PLM-0003;IBR-PLM-0013,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-17_writing-2,kutur,"escrito, documento",A/C,I,II,18 inscripciones (9 plomos),KUTUR,IBR-PLM-0003;IBR-PLM-0013,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-17_writing-3,kudur,"escrito, documento",A/C,I,II,18 inscripciones (9 plomos),KUTUR,IBR-PLM-0003;IBR-PLM-0013,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-18_lord-1,iunstir,"titular, señor",B/C,II,II,25 inscripciones,IUNSTIR,IBR-PLM-0009,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-19_companion-1,laku,"socio, compañero",B/C,II,III,17 inscripciones (8 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-19_companion-2,lakun,"socio, compañero",B/C,II,III,17 inscripciones (8 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-19_companion-3,lako,"socio, compañero",B/C,II,III,17 inscripciones (8 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-20_witness-1,baites,testigo-depositario,B/C,II,III,14 plomos,BAIDES,IBR-PLM-0001;IBR-PLM-0006;IBR-PLM-0010,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-20_witness-2,baides,testigo-depositario,B/C,II,III,14 plomos,BAIDES,IBR-PLM-0001;IBR-PLM-0006;IBR-PLM-0010,,FAMILY_TAG_MATCH_ONLY,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-21_give-1,baŕbin,"otorgar, dar",B/C,II,II,"7 inscripciones (5 plomos), con A23",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-22_leave-1,uskeike,"liberar, soltar",B/C,II,II,Las mismas que A22,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-23_pledge-1,lekaŕ,"prenda, fianza",C,II,III,6 inscripciones (5 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-23_pledge-2,lokaŕ,"prenda, fianza",C,II,III,6 inscripciones (5 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-24_earth-1,luŕa,tierra,C,III,III,5 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-25_valley-1,ibaŕ,vega,C,III,III,"3 inscripciones, con A27",,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-26_spring-1,itur,"fuente, manantial",C,III,III,GI.10.11,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-26_spring-2,iduŕudan,"fuente, manantial",C,III,III,GI.10.11,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-27_grass-1,belar,"hierba, prado",C,III,III,4 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-27_grass-2,belaike,"hierba, prado",C,III,III,4 inscripciones,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-28_road-1,bide,camino,B/C,III,III,10 inscripciones (7 plomos),,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-29_thicket-1,daŕadi,"carrascal, monte bajo",C,III,III,V.07.02,,,,NO_CURATED_MATCH,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-30_make-1,ekiar,hacer,A,I,II,"V.06.010, A.04.06b, T.07.03, B.11.01, AUD.05.32",EGIAR_EKIAR,IBR-CER-0001;IBR-CER-0002;IBR-MUS-0001;IBR-MUS-0002,IBR-PLM-0002,EPIGRAPHIC_REFERENCE_MATCH_REVIEW,EXTERNAL_HYPOTHESIS_NOT_GOLD
+Iberian-30_make-2,egiar,hacer,A,I,II,"V.06.010, A.04.06b, T.07.03, B.11.01, AUD.05.32",EGIAR_EKIAR,IBR-CER-0001;IBR-CER-0002;IBR-MUS-0001;IBR-MUS-0002,IBR-PLM-0002,EPIGRAPHIC_REFERENCE_MATCH_REVIEW,EXTERNAL_HYPOTHESIS_NOT_GOLD
