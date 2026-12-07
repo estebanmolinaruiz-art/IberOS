@@ -34,3 +34,19 @@ Protocolo SCI-SEM-05 v1.1: en una **tercera lámina física independiente**, sel
 No se ha identificado una lámina que satisfaga de forma acreditada, simultáneamente, selección independiente y no expuesta, mínimo de partidas, dos cruces de flujo externo, fotografías y custodia ciega. Por tanto **0 nuevos aciertos prospectivos / no ejecutado**, sin fingir fracaso semántico de una hipótesis todavía no ensayable.
 
 Próxima acción: cribado de catálogos físicos y fotografías de láminas con listas, sin consultar sufijos antes de fijar selección por ID; solicitar custodia independiente de etiquetas de flujo cuando sea factible, sin coste.
+
+## Ampliación del cribado: fuentes abiertas localizadas (2026-12-07)
+
+**Fuentes nuevas consultadas durante este cribado:**
+
+- Ferrer i Jané, *Un plomo ibérico de Casinos (Valencia) con numerales léxicos y expresiones metrológicas*, `https://ifc-ojs.es/index.php/palaeohispanica/en/article/view/54`. Dos expresiones metrológicas en caras distintas, **no** dos pares de entrada/salida externamente anclados. La publicación advierte que no prueba valores léxicos por sí sola. **CONTROL METROLÓGICO / RETROSPECTIVO.**
+- Ferrer i Jané et al., *Una nueva lámina de plomo ... Illeta dels Banyets* (2024), `https://ifc-ojs.es/index.php/palaeohispanica/es/article/download/629/679/6227`. Testimonio grecoibérico real y fechado; **no** se han acreditado cuatro partidas y dos inversiones de flujo ancladas externamente. **SCREEN / NO HOLD**.
+- Ferrer i Jané et al., *El plomo ibérico de la Fundació CIRNE* (2022), `https://aespa.revistas.csic.es/index.php/aespa/article/view/619`. Pieza auténtica conservada en Xàbia, escritura nororiental dual, posiblemente tres textos; procedencia arqueológica original desconocida. No se puede asumir unidad contable estructurada. **CONTROL PALEOGRÁFICO / NO HOLD**.
+- Nueva revisión externa de contabilidad ibérica por David Martín Valladolid (versión del 28-11-2026), `https://www.academia.edu/182203565/From_Silver_Measured_by_Weight_to_Money_of_Account_What_the_Iberian_Lead_Tablets_Say_about_Money_A_Detailed_Study_of_Units_and_Coinage_Detailed_Studies_no_1_`. Interpretaciones explícitamente hipotéticas, útiles para construir **hipótesis rivales**, no etiquetas gold.
+- Datos públicos CLDF `https://github.com/martinva/martinvalladolidiberian` DOI `10.5281/zenodo.24530083`: README y tablas `cldf/forms.csv`, `cldf/parameters.csv` **inspeccionados**; 40 unidades propuestas / 64 formas, grados A/B/C y códigos de procedencia I/II/III. Los autores advierten que **no son traducciones establecidas**. Hay paralelos para KUTUR (kutu/kutur/kudur), BAIDES (baites/baides), EKIAR, y candidatos numéricos incluido SORSE=8, cuya ancla C.1.8 no puede ser validada según los gates de IberOS. **EVIDENCE_SOURCE_EXTERNAL / NO GOLD / NO AUTO-PROMOTION.** Los grados de certeza del autor no sustituyen evaluación independiente; por ejemplo KUTUR tiene grado mixto A/C y el jurado clasifica su procedencia II.
+
+### Conclusión de ampliación
+
+Se localizaron **nuevas fuentes de comparación, no una tercera lámina apta para evaluación semántica ciega**. En particular, el documento de Illeta, Casinos y CIRNE no ha mostrado simultáneamente el mínimo de cuatro partidas independientes del marcador, dos nombres con pares de inversión de flujo y evidencia de dirección externa oculta. La situación registrada permanece `BLOCKED_EXTERNAL_GOLD` para H-DIRECTION, sin contabilizar PASS/FAIL prospectivos.
+
+**Siguiente ensayo viable de coste cero, separado del experimento ciego:** construir crosswalk de las 40 unidades CLDF con el catálogo IberOS, marcar familia, PHYS_ID, forma, grado de certeza y procedencia, y probar contradicciones fuera de TRAIN **sin** interpretar glosas propuestas como verdad. Priorizar `kutu/kutur/kudur`, `baites/baides`, `bi/bin`, `sorse`, `abaŕ` y `ekiar`. El crosswalk aún no se ha construido en este expediente.
