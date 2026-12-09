@@ -34,7 +34,7 @@ for fig in [4,5]:
   rois.append({"id":f"MOL-F{fig}-C{k:04d}","figure":fig,"component":k,"box":box,
                "feature":f,"mirror":atlas.features(np.fliplr(img).copy()),
                "geometry_flag":flag,"area":area,"bbox_ratio":round(bbox_ratio,2)})
- source_count[f"Moleta_fig{fig}"]=source_count.get(f"Moleta_fig{fig}",0)+1
+  source_count[f"Moleta_fig{fig}"]=source_count.get(f"Moleta_fig{fig}",0)+1
 assert len(rois)==188
 # The reverse index is independent for each sign value. A rank of 1 in a group
 # doesn't establish a true inscription: even decoys have a best candidate.
