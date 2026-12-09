@@ -1,0 +1,24 @@
+name: IberOS ATLAS-49 Wikimedia SVG supplementary signary
+on:
+  push:
+    branches: [research/core-association-bridge-20261114]
+    paths:
+      - 'research/core_association/atlas49_write_svgs.py'
+      - '.github/workflows/iberos-atlas49.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet pymupdf pillow numpy opencv-python-headless scipy scikit-image cairosvg
+      - run: python research/core_association/atlas49_write_svgs.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iberos-atlas49-svg-secondary-rankings
+          path: research/core_association/atlas49_results/
+          retention-days: 30

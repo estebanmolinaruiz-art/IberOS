@@ -1,0 +1,24 @@
+name: IberOS ROI-51 user-selected sign exhaustive overlays
+on:
+  push:
+    branches: [research/core-association-bridge-20261114]
+    paths:
+      - 'research/core_association/roi51_user_marked_sign.py'
+      - '.github/workflows/iberos-roi51.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet pillow numpy opencv-python-headless scipy scikit-image
+      - run: python research/core_association/roi51_user_marked_sign.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iberos-roi51-selected-sign-five-overlays
+          path: research/core_association/roi51_results/
+          retention-days: 7

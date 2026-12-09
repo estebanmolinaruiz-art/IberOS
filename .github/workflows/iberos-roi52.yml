@@ -1,0 +1,24 @@
+name: IberOS ROI-52 denoise manually selected engraved sign
+on:
+  push:
+    branches: [research/core-association-bridge-20261114]
+    paths:
+      - 'research/core_association/roi52_stroke_denoise.py'
+      - '.github/workflows/iberos-roi52.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet pillow numpy opencv-python-headless scipy scikit-image
+      - run: python research/core_association/roi52_stroke_denoise.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iberos-roi52-refined-mask-superpositions
+          path: research/core_association/roi52_results/
+          retention-days: 7
