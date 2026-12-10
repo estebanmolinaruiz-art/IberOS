@@ -61,6 +61,34 @@
   ],
   "news": [
     {
+      "id": "picola-entrada-fortificada-secuencia-ia-2026-12-10",
+      "project_id": "la-picola-reconstruction",
+      "title": "La Picola: nueva secuencia experimental del acceso al recinto fortificado",
+      "summary": "IberOS amplía la investigación visual de La Picola con una secuencia generada mediante IA que ensaya el acercamiento a una entrada del poblado fortificado. Tras la revisión documental se han retirado almenas monumentales y estandartes de la versión inicial, y se representa una solución más sobria con basamento pétreo y alzados hipotéticos. La existencia de muralla, torres, foso y antemural está documentada, pero la forma concreta de esta puerta, los alzados, sus hojas de madera, las figuras, el tramo de cámara y los ambientes interiores NO están validados arqueológicamente. La animación es un estudio interpretativo, no un registro de la excavación ni el recorrido real medido. El material visual definitivo sigue pendiente de integración en la web. Más información en el proyecto La Picola.",
+      "status": "PUBLISHED",
+      "public_news_approved": true,
+      "editorial_approval": true,
+      "source_verification": true,
+      "media_rights_verification": true,
+      "media": [],
+      "publication_date": "2026-12-10",
+      "author_credit": "Proyecto IberOS · Reconstrucción experimental asistida por IA",
+      "sources": [
+        {
+          "title": "Moret y Badie (1998), metrología y arquitectura modular de La Picola",
+          "url": "https://doi.org/10.3989/aespa.1998.v71.274"
+        },
+        {
+          "title": "Decreto de declaración BIC de La Picola (BOE-A-2022-4134)",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-4134"
+        },
+        {
+          "title": "Plan Director del BIC La Picola (Museo del Mar, 2023)",
+          "url": "https://museodelmarsantapola.com/wp-content/uploads/2023/11/PDLAPICOLA-CAP1.pdf"
+        }
+      ]
+    },
+    {
       "id": "picola-permisos-fotografia-control-geo-v05-2026-11-10",
       "project_id": "la-picola-reconstruction",
       "title": "La Picola: cuatro fotografías identificadas, cronología corregida y perímetro BIC oficial",
