@@ -128,7 +128,7 @@ try{
  const quick=page.locator('.ib-quick-read');
  await quick.waitFor({state:'visible',timeout:15000});
  const quickText=await quick.innerText();
- if(!quickText.includes('Plomo de Tivissa')||!quickText.includes('Imagen original:')||!quickText.includes('Significado:')||!quickText.includes('no existe traducción literal validada'))throw Error('Ficha sin resumen inicial de pieza, imagen y alcance semántico');
+ if(!quickText.includes('Plomo de Tivissa')||!quickText.includes('Imagen original:')||!quickText.includes('Aproximación funcional (no traducción):')||!quickText.includes('no traducción')||!((await page.locator('.ib-canonical-flags').innerText()).includes('Traducción literal no garantizada')))throw Error('Ficha sin resumen inicial de pieza, imagen y alcance semántico');
  if(await quick.locator('a[href="#sign-reading-slot"],a[href="#interpretationMain"],a[href="#documentary-slot"]').count()!==3)throw Error('Ficha: faltan accesos rápidos a lectura, hipótesis y fuentes');
  console.log('✓ WEB-05: ficha con lectura rápida, imagen acreditada/pendiente y cautela semántica');
  const mainText=await page.locator('#interpretationMain').innerText();

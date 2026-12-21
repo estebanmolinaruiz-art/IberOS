@@ -47,6 +47,34 @@ try {
       assert.ok(anchors.every(a=>a.href.startsWith('https://')&&a.rel.includes('noopener')),'secure original source links');
     } finally {await page.close();}
   });
+
+  test('All 38 scientific ficha pages display a sourced editorial summary and a labeled visual', {timeout: 110000}, async () => {
+    const page=await browser.newPage({viewport:{width:1170,height:800}});
+    try {
+      const fs=await import('node:fs');
+      const archive=fs.readFileSync('site/fichas/index.html','utf8');
+      const detail=fs.readFileSync('site/ficha/index.html','utf8');
+      const findCovers=s=>JSON.parse(s.match(/const covers=(\{[^;]+\});/)[1]);
+      const listCovers=findCovers(archive),detailCovers=findCovers(detail);
+      assert.equal(Object.keys(listCovers).length,38,'archive must cover 38 curated objects');
+      assert.deepEqual(detailCovers,listCovers,'detail and archive artwork must use same object-to-cover mapping');
+      for(const [id,asset] of Object.entries(detailCovers)){
+        assert.ok(fs.existsSync('site/'+asset.replace('../','')),'local cover exists for '+id);
+        const response=await page.goto('http://127.0.0.1:8765/ficha/?id='+encodeURIComponent(id),{waitUntil:'domcontentloaded'});
+        assert.equal(response.status(),200,id);
+        await page.waitForFunction(()=>{const s=document.querySelector('#quickHypothesis')?.textContent||'';return s.length>20&&!s.includes('Consultando')},null,{timeout:10000});
+        const visual=page.locator('.ib-editorial-cover img, .ib-authentic-object img');
+        assert.equal(await visual.count(),1,'visual or verified photo for '+id);
+        const intro=await page.locator('#quickHypothesis').textContent();
+        assert.ok(intro.length>20,'documentary hypothesis present for '+id);
+        if(await page.locator('.ib-editorial-cover').count()){
+          assert.ok(await page.locator('.ib-editorial-cover figcaption').textContent().then(x=>x.includes('NO fotografía')),'cover must be visibly labeled as non-original for '+id);
+          const loaded=await visual.evaluate(img=>img.complete&&img.naturalWidth>0);
+          assert.equal(loaded,true,'editorial visual must load for '+id);
+        }
+      }
+    } finally {await page.close();}
+  });
   test('Tool navigation via real mobile clicks', async () => {
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     try {
