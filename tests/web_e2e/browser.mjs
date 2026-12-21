@@ -54,7 +54,7 @@ try {
       const fs=await import('node:fs');
       const archive=fs.readFileSync('site/fichas/index.html','utf8');
       const detail=fs.readFileSync('site/ficha/index.html','utf8');
-      const findCovers=s=>JSON.parse(s.match(/const covers=(\\{[^;]+\\});/)[1]);
+      const findCovers=s=>JSON.parse(s.match(/const covers=(\{[^;]+\});/)[1]);
       const listCovers=findCovers(archive),detailCovers=findCovers(detail);
       assert.equal(Object.keys(listCovers).length,38,'archive must cover 38 curated objects');
       assert.deepEqual(detailCovers,listCovers,'detail and archive artwork must use same object-to-cover mapping');
