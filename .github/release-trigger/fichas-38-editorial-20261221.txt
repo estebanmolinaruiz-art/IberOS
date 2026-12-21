@@ -1,0 +1,4 @@
+WEB-FICHAS-38
+PR #205 merged. Browser E2E all 38 fichas, web checks, tests and benchmark passed.
+Shows existing licensed/in-house editorial cover for every record, clearly NOT original photo, and source-backed hypotheses as unvalidated approximations.
+Preserve frozen Core C594/C474/C539/C541. Cost 0 EUR.
