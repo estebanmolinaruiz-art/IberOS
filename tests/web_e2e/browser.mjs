@@ -28,6 +28,25 @@ try {
       }
     } finally {await page.close();}
   });
+  test('Published NEWS are unique, dated, sourced and only approved entries are visible', async () => {
+    const page=await browser.newPage({viewport:{width:1366,height:800}});
+    try {
+      await page.goto('http://127.0.0.1:8765/proyectos/', {waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>document.querySelectorAll('#news-list article').length>0,null,{timeout:12000});
+      const news=page.locator('#news-list article');
+      const count=await news.count();
+      assert.ok(count>=9,'approved news present');
+      assert.equal(await news.locator('h3').count(),count,'each article has one title');
+      assert.equal(await news.locator('.ib-news-date').count(),count,'each approved news has a visible date');
+      const titles=await news.locator('h3').allTextContents();
+      assert.equal(new Set(titles).size,titles.length,'no repeated NEWS cards');
+      assert.match(titles[0],/entrada al recinto fortificado|acceso al recinto fortificado/i,'latest approved news on top');
+      await news.first().locator('.ib-news-sources summary').click();
+      const anchors=await news.first().locator('.ib-news-sources a').evaluateAll(nodes=>nodes.map(a=>({href:a.href,rel:a.rel,target:a.target})));
+      assert.ok(anchors.length>=2,'sources for current approved NEWS');
+      assert.ok(anchors.every(a=>a.href.startsWith('https://')&&a.rel.includes('noopener')),'secure original source links');
+    } finally {await page.close();}
+  });
   test('Tool navigation via real mobile clicks', async () => {
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     try {
