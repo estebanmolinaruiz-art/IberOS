@@ -1,0 +1,4 @@
+WEB-NEWS-DIC2026
+Editorially approved public NEWS only; new research drafts remain in issue #204 pending approval.
+PR #203 merged; tests, benchmark, website checks, browser E2E successful.
+Trigger GitHub Pages; preserve Core locks C594/C474/C539/C541. Extra cost 0 EUR.
